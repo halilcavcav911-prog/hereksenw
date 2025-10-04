@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herekse NETWORK - Minecraft Sunucu</title>
+<style>
+/* =================== GENEL =================== */
+body, html{margin:0;padding:0;font-family:'Arial',sans-serif;background:linear-gradient(to right,#0f0c29,#302b63,#24243e);color:#fff;scroll-behavior:smooth;}
+a{text-decoration:none;color:white;transition:0.3s;} a:hover{color:#ffcc00;}
+section{padding:80px 50px;max-width:1200px;margin:auto;}
+
+/* =================== HEADER =================== */
+header{position:fixed;width:100%;top:0;left:0;background:rgba(0,0,0,0.95); z-index:1000; display:flex; justify-content:space-between; align-items:center; padding:10px 50px; box-shadow:0 2px 15px rgba(0,0,0,0.7);}
+header .logo{font-size:28px;font-weight:bold;color:#ffcc00;}
+header nav a{margin-left:25px;font-size:18px;}
+header nav a.active{color:#00ffcc;}
+
+/* =================== HERO =================== */
+.hero{height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center; background:url('https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/images/minecraft.png') center/cover no-repeat; position:relative;}
+.hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background: rgba(0,0,0,0.6);}
+.hero h1{font-size:60px;margin:0; z-index:1; animation:fadeIn 2s ease-in-out;}
+.hero p{font-size:22px;margin-top:15px; z-index:1; animation:fadeIn 3s ease-in-out;}
+.hero .btn{margin-top:25px;padding:15px 35px;background:#ffcc00;color:#000;font-weight:bold;border:none;border-radius:8px;cursor:pointer;transition:0.3s; z-index:1;}
+.hero .btn:hover{background:#e6b800;}
+@keyframes fadeIn{from{opacity:0; transform: translateY(-30px);}to{opacity:1; transform: translateY(0);}}
+
+/* =================== BÖLÜMLER =================== */
+#about{background:#1b1b2f;border-radius:15px;margin-top:20px;padding:60px;}
+#about h2{font-size:36px;margin-bottom:20px;text-align:center;color:#ffcc00;}
+#about p{font-size:18px;line-height:1.8;color:#ddd;text-align:justify;}
+
+#server{background:#24243e;border-radius:15px;margin-top:40px;padding:60px;text-align:center;}
+#server h2{font-size:36px;margin-bottom:20px;color:#ffcc00;}
+#server .ip{font-size:28px;font-weight:bold;margin-top:10px;}
+#server ul{list-style:none;padding:0;margin-top:20px;}
+#server ul li{padding:8px 0;font-size:18px;}
+
+#store{background:#1b1b2f;border-radius:15px;margin-top:40px;padding:60px;}
+#store h2{font-size:36px;text-align:center;margin-bottom:40px;color:#ffcc00;}
+.store-items{display:flex; flex-wrap:wrap; justify-content:center; gap:30px;}
+.store-item{background:#333355;padding:20px;border-radius:15px;width:250px;text-align:center;transition:0.3s;}
+.store-item:hover{transform: translateY(-10px); background:#444466;}
+.store-item img{width:100%; border-radius:10px; margin-bottom:15px;}
+.store-item h3{font-size:22px;margin-bottom:10px;}
+.store-item p{font-size:16px;margin-bottom:15px;color:#ccc;}
+.store-item .buy-btn{padding:10px 20px; background:#ffcc00; color:#000; border:none; border-radius:6px; cursor:pointer; transition:0.3s;}
+.store-item .buy-btn:hover{background:#e6b800;}
+
+#profile{background:#24243e;border-radius:15px;margin-top:40px;padding:60px;}
+#profile h2{font-size:36px;text-align:center;margin-bottom:40px;color:#ffcc00;}
+.profile-card{background:#333355;padding:30px;border-radius:15px;max-width:400px;margin:auto;text-align:center;}
+.profile-card img{width:120px;border-radius:50%;margin-bottom:20px;}
+.profile-card h3{font-size:24px;margin-bottom:10px;}
+.profile-card p{font-size:16px;margin-bottom:10px;color:#ccc;}
+
+#stats{background:#1b1b2f;border-radius:15px;margin-top:40px;padding:60px;text-align:center;}
+#stats h2{font-size:36px;margin-bottom:40px;color:#ffcc00;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.stat-box{background:#333355;padding:20px;border-radius:15px; font-size:18px; transition:0.3s;}
+.stat-box:hover{background:#444466;}
+.stat-box h3{font-size:24px;margin-bottom:10px; color:#ffcc00;}
+.stat-box p{font-size:18px;color:#ccc;}
+
+#events{background:#24243e;border-radius:15px;margin-top:40px;padding:60px;text-align:center;}
+#events h2{font-size:36px;margin-bottom:40px;color:#ffcc00;}
+.event-item{background:#333355;border-radius:15px;padding:20px;margin-bottom:20px;transition:0.3s;}
+.event-item:hover{background:#444466;}
+.event-item h3{font-size:22px;margin-bottom:10px;}
+.event-item p{font-size:16px;color:#ccc;}
+
+#news{background:#1b1b2f;border-radius:15px;margin-top:40px;padding:60px;text-align:center;}
+#news h2{font-size:36px;margin-bottom:40px;color:#ffcc00;}
+.news-item{background:#333355;border-radius:15px;padding:20px;margin-bottom:20px;transition:0.3s;}
+.news-item:hover{background:#444466;}
+.news-item h3{font-size:22px;margin-bottom:10px;}
+.news-item p{font-size:16px;color:#ccc;}
+
+#leaderboard{background:#24243e;border-radius:15px;margin-top:40px;padding:60px;text-align:center;}
+#leaderboard h2{font-size:36px;margin-bottom:40px;color:#ffcc00;}
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;}
+.leader-card{background:#333355;border-radius:15px;padding:20px;transition:0.3s;}
+.leader-card:hover{background:#444466;}
+.leader-card h3{font-size:20px;margin-bottom:5px;color:#ffcc00;}
+.leader-card p{font-size:16px;color:#ccc;}
+
+#preview{background:#1b1b2f;border-radius:15px;margin-top:40px;padding:60px;text-align:center;}
+#preview h2{font-size:36px;margin-bottom:40px;color:#ffcc00;}
+.slider{position:relative;width:80%;margin:auto;overflow:hidden;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.5);}
+.slides{display:flex;transition:0.5s;}
+.slide{min-width:100%;transition:0.5s;}
+.slide img{width:100%; display:block; border-radius:15px;}
+.slider-buttons{margin-top:20px;}
+.slider-buttons button{padding:10px 20px;margin:0 10px;border:none;background:#ffcc00;color:#000;border-radius:6px;cursor:pointer;transition:0.3s;}
+.slider-buttons button:hover{background:#e6b800;}
+
+footer{background:#111;padding:40px 50px;text-align:center;color:#aaa;border-top:2px solid #ffcc00;}
+footer a{color:#ffcc00;font-weight:bold;}
+
+@media(max-width:768px){
+header{flex-direction:column;padding:10px;}
+header nav a{margin:10px 0;}
+.store-items{flex-direction:column;align-items:center;}
+.stats-grid,.leader-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Herekse NETWORK</div>
+<nav>
+<a href="#about" class="active">Hakkımızda</a>
+<a href="#server">Sunucu</a>
+<a href="#store">Mağaza</a>
+<a href="#profile">Profil</a>
+<a href="#stats">İstatistik</a>
+<a href="#events">Etkinlikler</a>
+<a href="#news">Haberler</a>
+<a href="#leaderboard">Lider Tablosu</a>
+<a href="#preview">Önizleme</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Herekse NETWORK</h1>
+<p>En eğlenceli Minecraft deneyimi seni bekliyor!</p>
+<button class="btn" onclick="window.location.href='#server'">Sunucuya Katıl</button>
+</div>
+
+<section id="about">
+<h2>Hakkımızda</h2>
+<p>Herekse NETWORK, Minecraft dünyasında tamamen özgün ve eğlenceli bir sunucu deneyimi sunar. Amacımız oyunculara hem güvenli hem de eğlenceli bir oyun ortamı sağlamaktır. Sunucumuzda hayatta kalma, PvP, mini oyunlar ve özel etkinlikler gibi birçok özellik bulunur. Profesyonel ekiplerimiz her zaman aktif ve sizlere destek olmaya hazırdır. Sunucumuz, her yaştan oyuncular için uygun ve arkadaş canlısı bir ortam sunar.</p>
+</section>
+
+<section id="server">
+<h2>Sunucu Bilgisi</h2>
+<p class="ip">IP: <strong>oyna.hereksenw.com</strong></p>
+<ul>
+<li>Sunucu Sürümü: 1.20+</li>
+<li>Max Oyuncu: 500</li>
+<li>Oyun Modları: Survival, PvP, Creative</li>
+<li>Etkinlikler: Haftalık turnuvalar</li>
+<li>Destek: 7/24 aktif moderatör ekibi</li>
+</ul>
+</section>
+
+<section id="store">
+<h2>Mağaza</h2>
+<div class="store-items">
+<div class="store-item">
+<img src="https://via.placeholder.com/250x150" alt="Item">
+<h3>VIP Paket</h3>
+<p>Özel yetenekler ve görünüm kazanın!</p>
+<button class="buy-btn">Satın Al</button>
+</div>
+<div class="store-item">
+<img src="https://via.placeholder.com/250x150" alt="Item">
+<h3>Premium Paket</h3>
+<p>Sunucuda ayrıcalıklı olun!</p>
+<button class="buy-btn">Satın Al</button>
+</div>
+<div class="store-item">
+<img src="https://via.placeholder.com/250x150" alt="Item">
+<h3>Elmas Paketi</h3>
+<p>En değerli eşyalarla oynayın!</p>
+<button class="buy-btn">Satın Al</button>
+</div>
+<div class="store-item">
+<img src="https://via.placeholder.com/250x150" alt="Item">
+<h3>Özel Skin Paketi</h3>
+<p>Karakterinizi özelleştirin!</p>
+<button class="buy-btn">Satın Al</button>
+</div>
+<div class="store-item">
+<img src="https://via.placeholder.com/250x150" alt="Item">
+<h3>Sunucu Bağış Paketi</h3>
+<p>Sunucuya destek olun!</p>
+<button class="buy-btn">Satın Al</button>
+</div>
+</div>
+</section>
+
+<section id="profile">
+<h2>Profil</h2>
+<div class="profile-card">
+<img src="https://via.placeholder.com/120" alt="Avatar">
+<h3>Kullanıcı Adı</h3>
+<p>Level: 25</p>
+<p>Puan: 1.250</p>
+<p>Oyun Süresi: 150 Saat</p>
+</div>
+</section>
+
+<section id="stats">
+<h2>İstatistikler</h2>
+<div class="stats-grid">
+<div class="stat-box"><h3>Toplam Oyuncu</h3><p>432</p></div>
+<div class="stat-box"><h3>Online Oyuncu</h3><p>123</p></div>
+<div class="stat-box"><h3>Sunucu Sürümü</h3><p>1.20+</p></div>
+<div class="stat-box"><h3>Toplam Etkinlik</h3><p>45</p></div>
+<div class="stat-box"><h3>Ödül Kazanan</h3><p>78</p></div>
+<div class="stat-box"><h3>Toplam PvP Maçı</h3><p>230</p></div>
+</div>
+</section>
+
+<section id="events">
+<h2>Etkinlikler</h2>
+<div class="event-item">
+<h3>Haftalık PvP Turnuvası</h3>
+<p>Tarih: Her Cumartesi 20:00</p>
+</div>
+<div class="event-item">
+<h3>Ayın Yapı Yarışması</h3>
+<p>Tarih: 15 Ekim</p>
+</div>
+<div class="event-item">
+<h3>Özel Halloween Etkinliği</h3>
+<p>Tarih: 31 Ekim</p>
+</div>
+</section>
+
+<section id="news">
+<h2>Haberler</h2>
+<div class="news-item">
+<h3>Sunucu Güncellemesi 1.1</h3>
+<p>Yeni özellikler ve hata düzeltmeleri ile sunucu güncellendi.</p>
+</div>
+<div class="news-item">
+<h3>Yeni Mini Oyun Eklendi</h3>
+<p>Survival Games mini oyunu artık oynanabilir.</p>
+</div>
+<div class="news-item">
+<h3>Özel Etkinlik Duyurusu</h3>
+<p>Ödüllerle dolu etkinliğimiz 10 Kasım’da başlıyor.</p>
+</div>
+</section>
+
+<section id="leaderboard">
+<h2>Lider Tablosu</h2>
+<div class="leader-grid">
+<div class="leader-card"><h3>Player1</h3><p>Puan: 3200</p></div>
+<div class="leader-card"><h3>Player2</h3><p>Puan: 2900</p></div>
+<div class="leader-card"><h3>Player3</h3><p>Puan: 2700</p></div>
+<div class="leader-card"><h3>Player4</h3><p>Puan: 2500</p></div>
+<div class="leader-card"><h3>Player5</h3><p>Puan: 2300</p></div>
+</div>
+</section>
+
+<section id="preview">
+<h2>Sunucu Önizlemesi</h2>
+<div class="slider">
+<div class="slides">
+<div class="slide"><img src="https://via.placeholder.com/800x400/ffcc00/000000?text=Sunucu+1" alt="Sunucu 1"></div>
+<div class="slide"><img src="https://via.placeholder.com/800x400/00ccff/000000?text=Sunucu+2" alt="Sunucu 2"></div>
+<div class="slide"><img src="https://via.placeholder.com/800x400/ff66cc/000000?text=Sunucu+3" alt="Sunucu 3"></div>
+</div>
+</div>
+<div class="slider-buttons">
+<button onclick="prevSlide()">Önceki</button>
+<button onclick="nextSlide()">Sonraki</button>
+</div>
+</section>
+
+<footer>
+© 2025 Herekse NETWORK. Tüm Hakları Saklıdır. | <a href="#">Discord</a> | <a href="#">Mağaza</a> | <a href="#">İletişim</a>
+</footer>
+
+<script>
+let currentSlide=0;
+const slides=document.querySelectorAll('.slide');
+function showSlide(index){if(index>=slides.length)currentSlide=0; else if(index<0)currentSlide=slides.length-1; else currentSlide=index; document.querySelector('.slides').style.transform=`translateX(${-currentSlide*100}%)`;}
+function nextSlide(){showSlide(currentSlide+1);}
+function prevSlide(){showSlide(currentSlide-1);}
+setInterval(nextSlide,5000);
+</script>
+</body>
+</html>
